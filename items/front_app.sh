@@ -1,6 +1,10 @@
 #!/bin/bash
 
-sketchybar --add item chevron left --set chevron icon='' label.drawing=off
+sketchybar --add item chevron left \
+  --set chevron \
+  icon='' \
+  label.drawing=off \
+  background.drawing=off
 
 sketchybar --add item front_app q \
   --set front_app \

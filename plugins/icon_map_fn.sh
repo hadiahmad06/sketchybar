@@ -114,9 +114,6 @@ function icon_map() {
   "Citrix Workspace" | "Citrix Viewer")
     icon_result=":citrix:"
     ;;
-  "Claude")
-    icon_result=":claude:"
-    ;;
   "ClickUp")
     icon_result=":click_up:"
     ;;
@@ -439,7 +436,7 @@ function icon_map() {
     icon_result=":open_video_downloader:"
     ;;
   "ChatGPT")
-    icon_result=":openai:"
+    icon_result="󰚩"
     ;;
   "OpenVPN Connect")
     icon_result=":openvpn_connect:"
