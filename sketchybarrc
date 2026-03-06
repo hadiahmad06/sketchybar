@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+export FONT_COLOR=0xffffffff
+
+export BAR_COLOR=0x00b8cbc0
+export ITEM_BG_COLOR=0x8898743c
+export ACCENT_COLOR=0x88041b3c
+
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+ITEM_DIR="$CONFIG_DIR/items"
+
+sketchybar --bar position=top \
+                 height=36 \
+                 blur_radius=30 \
+                 color=$BAR_COLOR \
+                 padding_left=10 \
+                 padding_right=10
+sketchybar --add event aerospace_workspace_change
+
+source $ITEM_DIR/aerospace.sh
+
+default=(
+  padding_left=4
+  padding_right=4
+  icon.font="JetBrainsMono Nerd Font:Regular:16.0"
+  icon.padding_left=4
+  icon.padding_right=4
+  label.font="JetBrainsMono Nerd Font:ExtraBold:12.0"
+  label.padding_left=4
+  label.padding_right=4
+  label.color=$FONT_COLOR
+  # background.color=$ITEM_BG_COLOR
+  background.corner_radius=5
+  background.height=25
+)
+
+sketchybar --default "${default[@]}"
+
+source $ITEM_DIR/front_app.sh
+
+source $ITEM_DIR/clock.sh
+source $ITEM_DIR/battery.sh
+source $ITEM_DIR/volume.sh
+source $ITEM_DIR/spotify.sh
+
+sketchybar --hotload on
+sketchybar --update
