@@ -1,5 +1,18 @@
 #!/usr/bin/env bash
 
+# Auto-update icon_map_fn.sh (only if changed)
+REPO_DIR="$HOME/.config/sketchybar/sketchybar-app-font"
+
+if [ -d "$REPO_DIR" ]; then
+  cd "$REPO_DIR" || exit
+
+  if ! git pull --quiet | grep -q "Already up to date"; then
+    pnpm install --silent
+    rm -rf dist
+    pnpm run build:install -- ~/.config/sketchybar/plugins/icon_map_fn.sh
+  fi
+fi
+
 export FONT_COLOR=0xffffffff
 export LABEL_DIM=0xddffffff
 export ICON_DIM=0xccffffff
@@ -50,5 +63,5 @@ source $ITEM_DIR/battery.sh
 source $ITEM_DIR/volume.sh
 source $ITEM_DIR/spotify.sh
 
-sketchybar --hotload on
-sketchybar --update
+# sketchybar --hotload on
+# sketchybar --update

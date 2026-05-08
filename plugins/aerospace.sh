@@ -19,7 +19,7 @@ update_workspace_icon() {
         local FONT="JetBrainsMono Nerd Font:Bold:13.0"
     else
         local DISPLAY="$APP_ICONS"
-        local FONT="sketchybar-app-font:Regular:14.0"
+        local FONT="sketchybar-app-font:Regular:13.0"
     fi
 
     if [ "$workspace_id" == "$FOCUSED_WORKSPACE" ]; then
